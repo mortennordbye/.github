@@ -60,8 +60,10 @@ jobs:
           fi
           echo "merge=$merge" >> "$GITHUB_OUTPUT"
 
+      # Empty body: a changelog in the PR body can hold a CI skip marker, and then
+      # no push workflow runs on main.
       - if: steps.decide.outputs.merge == 'true'
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: gh pr merge --auto --squash --body "" "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
